@@ -1,10 +1,18 @@
+import os
 import dotenv
+import cloudinary
 
 from flask import Flask
 
 app = Flask(__name__)
 
 dotenv.load_dotenv('./.flaskenv')
+
+cloudinary.config(
+  cloud_name=os.environ.get('CLOUDINARY_CLOUD_NAME'),
+  api_key=os.environ.get('CLOUDINARY_API_KEY'),
+  api_secret=os.environ.get('CLOUDINARY_API_SECRET'),
+)
 
 
 @app.route("/")
