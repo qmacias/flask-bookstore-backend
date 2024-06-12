@@ -1,4 +1,3 @@
 flask
 httpie
-cloudinary
 python-dotenv
