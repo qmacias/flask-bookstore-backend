@@ -7,7 +7,7 @@ class ImageCreator:
     def __init__(self, repository: ImageRepository) -> None:
         self.repository = repository
 
-    def create_image(self, id: str, file: bytes) -> None:
-        image = Image.create_image(id, file)
+    def create_image(self, id: str, stream: bytes) -> None:
+        image = Image.create_image(id, stream)
 
         self.repository.save(image)

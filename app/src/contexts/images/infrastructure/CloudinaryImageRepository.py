@@ -7,4 +7,4 @@ from src.contexts.images.domain.ImageRepository import ImageRepository
 class CloudinaryImageRepository(ImageRepository):
 
     def save(self, image: Image) -> None:
-        cloudinary.uploader.upload(public_id=image.id, file=image.file, resource_type="image")
+        cloudinary.uploader.upload(public_id=image.id, file=image.stream, resource_type="image")
