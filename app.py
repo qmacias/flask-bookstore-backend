@@ -42,18 +42,18 @@ def index():
     return {'hello': 'world'}
 
 
-@app.route('/images', methods=['POST'])
-def upload_image():
+@app.route('/images/<public_id>', methods=['PUT'])
+def create_image(public_id):
     file = request.stream.read()
     try:
-        response = cloudinary.uploader.upload(file, resource_type="image")
-        return jsonify({'message': 'file uploaded', 'url': response['secure_url']}), 200
+        cloudinary.uploader.upload(file, resource_type="image", public_id=public_id)
+        return jsonify({'message': 'image created'}), 200
     except Exception as error:
         return jsonify({'error': str(error)}), 500
 
 
 @app.route('/images/<public_id>', methods=['GET'])
-def get_image(public_id):
+def find_image(public_id):
     try:
         response = cloudinary.api.resource(public_id, type="upload")
         return jsonify({'message': 'image retrieved', 'image': response}), 200
