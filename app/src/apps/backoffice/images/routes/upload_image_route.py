@@ -1,6 +1,6 @@
 from flask import Blueprint, request, Response
 
-from src.apps.backoffice.backend.images.ImageProviders import container
+from src.apps.backoffice.images.ImageProviders import container
 from src.contexts.backoffice.images.application.ImageUploader import ImageUploader
 
 upload_image = Blueprint('upload_image', __name__)
