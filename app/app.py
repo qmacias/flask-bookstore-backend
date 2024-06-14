@@ -7,7 +7,7 @@ from cloudinary import api
 from flask import Flask, request, jsonify, make_response, Response
 
 from src.apps.backend.images.ImageProviders import container
-from src.contexts.images.application.ImageCreator import ImageCreator
+from src.contexts.images.application.ImageUploader import ImageUploader
 
 app = Flask(__name__)
 
@@ -46,26 +46,16 @@ def index():
 
 
 @app.route('/images/<image_id>', methods=['PUT'])
-def create_image(image_id):
+def upload_image(image_id):
     data = request.stream.read()
 
-    container.get(ImageCreator).create_image(id=image_id, stream=data)
+    container.get(ImageUploader).upload(id=image_id, stream=data)
 
     return Response(
-        '', 201, {
+        '', 200, {
             'Content-Type': 'application/json', 'Location': f'/images/{image_id}'
         }
     )
-
-
-@app.route('/images/<public_id>', methods=['PATCH'])
-def update_image(public_id):
-    file = request.stream.read()
-    try:
-        response = cloudinary.uploader.upload(file, resource_type="image", public_id=public_id, overwrite=True)
-        return jsonify({'message': 'image updated', 'url': response['secure_url']}), 200
-    except Exception as error:
-        return jsonify({'error': str(error)}), 500
 
 
 @app.route('/images/<public_id>', methods=['GET'])

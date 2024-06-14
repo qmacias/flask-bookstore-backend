@@ -1,7 +1,7 @@
 class Image:
 
     @staticmethod
-    def create_image(
+    def upload(
             id: str,
             stream: bytes,
     ) -> 'Image':
