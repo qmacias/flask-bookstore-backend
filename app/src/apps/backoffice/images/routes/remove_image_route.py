@@ -3,7 +3,9 @@ import json
 from flask import Blueprint, Response, request
 
 from src.apps.backoffice.images.ImageModule import container
+
 from src.contexts.backoffice.images.application.ImageRemover import ImageRemover
+from src.contexts.backoffice.images.domain.InvalidImageId import InvalidImageId
 
 remove_image = Blueprint('remove_image', __name__)
 
@@ -18,7 +20,7 @@ def run(image_id):
                 'Content-Type': 'application/json', 'Location': f'{request.url_rule.rule}'
             }
         )
-    except ValueError as e:
+    except InvalidImageId as e:
         return Response(
             json.dumps(str(e)), 400, {
                 'Content-Type': 'application/json', 'Location': f'{request.url_rule.rule}'

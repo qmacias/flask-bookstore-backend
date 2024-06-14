@@ -1,17 +1,21 @@
 import uuid
+import logging
+
+from src.contexts.backoffice.images.domain.InvalidImageId import InvalidImageId
 
 
 class ImageId(object):
 
     def __init__(self, value: str) -> None:
         self.value = value
-        self._validate_uuid()
+        self._validate_id()
 
-    def _validate_uuid(self) -> None:
+    def _validate_id(self) -> None:
         try:
             uuid.UUID(self.value, version=4)
         except ValueError as e:
-            raise Exception('Invalid image id: {0}'.format(str(e)))
+            logging.error('ValueError: {0}'.format(str(e)))
+            raise InvalidImageId(self.value) from e
 
     def __hash__(self) -> int:
         return hash(self.value)

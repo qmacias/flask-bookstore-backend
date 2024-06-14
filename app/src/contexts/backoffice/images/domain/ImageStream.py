@@ -1,6 +1,8 @@
 import sys
+import logging
 
 from src.contexts.backoffice.images.domain.ImageSize import ImageSize
+from src.contexts.backoffice.images.domain.InvalidImageSize import InvalidImageSize
 
 
 class ImageStream(object):
@@ -10,10 +12,12 @@ class ImageStream(object):
         self._validate_stream()
 
     def _validate_stream(self) -> None:
+        size: int = sys.getsizeof(self.value)
         try:
-            ImageSize(sys.getsizeof(self.value))
+            ImageSize(size)
         except ValueError as e:
-            raise Exception("Invalid image size: {0}".format(str(e)))
+            logging.error('ValueError: {0}'.format(str(e)))
+            raise InvalidImageSize(size) from e
 
     def __hash__(self) -> int:
         return hash(self.value)

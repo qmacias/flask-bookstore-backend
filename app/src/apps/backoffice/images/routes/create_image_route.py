@@ -3,7 +3,10 @@ import json
 from flask import Blueprint, request, Response
 
 from src.apps.backoffice.images.ImageModule import container
+
 from src.contexts.backoffice.images.application.ImageCreator import ImageCreator
+from src.contexts.backoffice.images.domain.InvalidImageId import InvalidImageId
+from src.contexts.backoffice.images.domain.InvalidImageSize import InvalidImageSize
 
 create_image = Blueprint('create_image', __name__)
 
@@ -20,7 +23,7 @@ def run(image_id):
                 'Content-Type': 'application/json', 'Location': f'{request.url_rule.rule}'
             }
         )
-    except Exception as e:
+    except (InvalidImageId, InvalidImageSize) as e:
         return Response(
             json.dumps(str(e)), 400, {
                 'Content-Type': 'application/json', 'Location': f'{request.url_rule.rule}'
