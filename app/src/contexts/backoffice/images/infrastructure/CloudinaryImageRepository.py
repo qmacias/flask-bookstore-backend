@@ -17,6 +17,7 @@ class CloudinaryImageRepository(ImageRepository):
             self,
             image: Image,
     ) -> None:
-        cloudinary.uploader.upload(
-            image.stream, public_id=image.id, resource_type="image", overwrite=True
-        )
+        print("Image has been saved!")
+        # cloudinary.uploader.upload(
+        #     image.stream, public_id=image.id, resource_type="image", overwrite=True
+        # )

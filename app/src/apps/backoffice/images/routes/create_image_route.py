@@ -20,7 +20,7 @@ def run(image_id):
                 'Content-Type': 'application/json', 'Location': f'{request.url_rule.rule}'
             }
         )
-    except ValueError as e:
+    except Exception as e:
         return Response(
             json.dumps(str(e)), 400, {
                 'Content-Type': 'application/json', 'Location': f'{request.url_rule.rule}'

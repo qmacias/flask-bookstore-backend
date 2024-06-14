@@ -16,7 +16,7 @@ class ImageId(object):
         except ValueError as e:
             raise ValueError('Invalid image id.') from e
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return '<ImageId: value={0}>'.format(self.value)
 
     def __hash__(self) -> int:
