@@ -7,9 +7,9 @@ from src.contexts.backoffice.images.domain.ImageId import ImageId
 class ImageRepository(ABC):
 
     @abstractmethod
-    def delete(self, id: ImageId) -> None:
+    def save(self, image: Image) -> None:
         raise NotImplementedError('Should be implemented.')
 
     @abstractmethod
-    def save(self, image: Image) -> None:
+    def delete(self, id: ImageId) -> None:
         raise NotImplementedError('Should be implemented.')

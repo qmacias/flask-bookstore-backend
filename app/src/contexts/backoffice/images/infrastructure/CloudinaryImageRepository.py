@@ -7,17 +7,13 @@ from src.contexts.backoffice.images.domain.ImageRepository import ImageRepositor
 
 class CloudinaryImageRepository(ImageRepository):
 
-    def delete(
-            self,
-            id: ImageId,
-    ) -> None:
-        cloudinary.uploader.destroy(id.value)
+    def save(self, image: Image) -> None:
+        cloudinary.uploader.upload(
+            image.stream,
+            overwrite=True,
+            public_id=image.id,
+            resource_type="image",
+        )
 
-    def save(
-            self,
-            image: Image,
-    ) -> None:
-        print("Image has been saved!")
-        # cloudinary.uploader.upload(
-        #     image.stream, public_id=image.id, resource_type="image", overwrite=True
-        # )
+    def delete(self, id: ImageId) -> None:
+        cloudinary.uploader.destroy(id.value)
