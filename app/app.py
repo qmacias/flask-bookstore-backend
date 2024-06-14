@@ -6,10 +6,12 @@ import cloudinary.uploader
 from cloudinary import api
 from flask import Flask, request, jsonify, make_response
 
+from src.apps.backoffice.images.routes.remove_image_route import remove_image
 from src.apps.backoffice.images.routes.upload_image_route import upload_image
 
 app = Flask(__name__)
 
+app.register_blueprint(remove_image)
 app.register_blueprint(upload_image)
 
 dotenv.load_dotenv('./.flaskenv')
@@ -62,15 +64,6 @@ def search_images():
         return jsonify({'message': 'images retrieved', "images": response['resources']}), 200
     except Exception as error:
         return jsonify({'error': error}), 500
-
-
-@app.route('/images/<public_id>', methods=['DELETE'])
-def delete_image(public_id):
-    try:
-        response = cloudinary.uploader.destroy(public_id)
-        return jsonify({'message': 'image deleted', 'data': response}), 200
-    except Exception as error:
-        return jsonify({'error': str(error)}), 500
 
 
 if __name__ == '__main__':
