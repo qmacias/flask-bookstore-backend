@@ -1,3 +1,4 @@
+from src.contexts.backoffice.images.domain.ImageId import ImageId
 from src.contexts.backoffice.images.domain.ImageRepository import ImageRepository
 
 
@@ -7,4 +8,4 @@ class ImageRemover:
         self.repository = repository
 
     def remove(self, id: str) -> None:
-        self.repository.delete(id)
+        self.repository.delete(ImageId(id))

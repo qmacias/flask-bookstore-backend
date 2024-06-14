@@ -1,3 +1,5 @@
+import json
+
 from flask import Blueprint, Response, request
 
 from src.apps.backoffice.images.ImageModule import container
@@ -8,10 +10,17 @@ remove_image = Blueprint('remove_image', __name__)
 
 @remove_image.route('/images/<image_id>', methods=['DELETE'])
 def run(image_id):
-    container.get(ImageRemover).remove(image_id)
+    try:
+        container.get(ImageRemover).remove(image_id)
 
-    return Response(
-        '', 200, {
-            'Content-Type': 'application/json', 'Location': f'{request.url_rule.rule}'
-        }
-    )
+        return Response(
+            '', 200, {
+                'Content-Type': 'application/json', 'Location': f'{request.url_rule.rule}'
+            }
+        )
+    except ValueError as e:
+        return Response(
+            json.dumps(str(e)), 400, {
+                'Content-Type': 'application/json', 'Location': f'{request.url_rule.rule}'
+            }
+        )
