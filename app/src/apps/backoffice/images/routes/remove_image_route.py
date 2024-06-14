@@ -1,6 +1,6 @@
 from flask import Blueprint, Response
 
-from src.apps.backoffice.images.ImageProviders import container
+from src.apps.backoffice.images.ImageModule import container
 from src.contexts.backoffice.images.application.ImageRemover import ImageRemover
 
 remove_image = Blueprint('remove_image', __name__)

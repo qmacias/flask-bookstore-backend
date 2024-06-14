@@ -1,12 +1,12 @@
 from injector import Module, singleton, provider, Injector
 
-from src.contexts.backoffice.images.application.ImageRemover import ImageRemover
 from src.contexts.backoffice.images.application.ImageCreator import ImageCreator
+from src.contexts.backoffice.images.application.ImageRemover import ImageRemover
 from src.contexts.backoffice.images.domain.ImageRepository import ImageRepository
 from src.contexts.backoffice.images.infrastructure.CloudinaryImageRepository import CloudinaryImageRepository
 
 
-class ImageProviders(Module):
+class ImageModule(Module):
 
     @singleton
     @provider
@@ -22,4 +22,4 @@ class ImageProviders(Module):
         return ImageRemover(repository)
 
 
-container = Injector([ImageProviders], auto_bind=True)
+container = Injector([ImageModule], auto_bind=True)

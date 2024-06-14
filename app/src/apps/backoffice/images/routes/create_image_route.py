@@ -1,6 +1,6 @@
 from flask import Blueprint, request, Response
 
-from src.apps.backoffice.images.ImageProviders import container
+from src.apps.backoffice.images.ImageModule import container
 from src.contexts.backoffice.images.application.ImageCreator import ImageCreator
 
 create_image = Blueprint('create_image', __name__)
