@@ -9,7 +9,7 @@ class ImageSize(object):
 
     def _validate_size(self) -> None:
         if self.value > MAX_SIZE:
-            raise ValueError(f'{self.value} > {MAX_SIZE}.')
+            raise ValueError(f'{self.value} > {MAX_SIZE}')
 
     def __hash__(self) -> int:
         return hash(self.value)

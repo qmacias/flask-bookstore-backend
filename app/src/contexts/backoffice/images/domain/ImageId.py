@@ -3,10 +3,7 @@ import uuid
 
 class ImageId(object):
 
-    def __init__(
-            self,
-            value: str,
-    ) -> None:
+    def __init__(self, value: str) -> None:
         self.value = value
         self._validate_uuid()
 
@@ -14,17 +11,15 @@ class ImageId(object):
         try:
             uuid.UUID(self.value, version=4)
         except ValueError as e:
-            raise ValueError('Invalid image id.') from e
-
-    def __repr__(self) -> str:
-        return '<ImageId: value={0}>'.format(self.value)
+            raise Exception('Invalid image id: {0}'.format(str(e)))
 
     def __hash__(self) -> int:
         return hash(self.value)
 
-    def __eq__(
-            self, other: 'ImageId',
-    ) -> bool:
+    def __eq__(self, other) -> bool:
         if isinstance(other, ImageId):
             return self.value == other.value
         return False
+
+    def __repr__(self) -> str:
+        return '<ImageId: value={0}>'.format(self.value)

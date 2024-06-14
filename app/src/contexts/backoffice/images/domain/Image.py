@@ -10,11 +10,7 @@ class Image:
 
         return image
 
-    def __init__(
-            self,
-            id: ImageId,
-            stream: ImageStream,
-    ) -> None:
+    def __init__(self, id: ImageId, stream: ImageStream) -> None:
         self._id = id
         self._stream = stream
 
