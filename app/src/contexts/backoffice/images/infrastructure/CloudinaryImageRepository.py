@@ -1,7 +1,7 @@
 import cloudinary.uploader
 
-from src.contexts.images.domain.Image import Image
-from src.contexts.images.domain.ImageRepository import ImageRepository
+from src.contexts.backoffice.images.domain.Image import Image
+from src.contexts.backoffice.images.domain.ImageRepository import ImageRepository
 
 
 class CloudinaryImageRepository(ImageRepository):

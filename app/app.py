@@ -6,8 +6,8 @@ import cloudinary.uploader
 from cloudinary import api
 from flask import Flask, request, jsonify, make_response, Response
 
-from src.apps.backend.images.ImageProviders import container
-from src.contexts.images.application.ImageUploader import ImageUploader
+from src.apps.backoffice.backend.images.ImageProviders import container
+from src.contexts.backoffice.images.application.ImageUploader import ImageUploader
 
 app = Flask(__name__)
 
