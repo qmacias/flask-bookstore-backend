@@ -4,7 +4,10 @@ import cloudinary
 import cloudinary.uploader
 
 from cloudinary import api
-from flask import Flask, request, jsonify, make_response
+from flask import Flask, request, jsonify, make_response, Response
+
+from src.apps.backend.images.ImageProviders import container
+from src.contexts.images.application.ImageCreator import ImageCreator
 
 app = Flask(__name__)
 
@@ -42,14 +45,17 @@ def index():
     return {'hello': 'world'}
 
 
-@app.route('/images/<public_id>', methods=['PUT'])
-def create_image(public_id):
-    file = request.stream.read()
-    try:
-        cloudinary.uploader.upload(file, resource_type="image", public_id=public_id)
-        return jsonify({'message': 'image created'}), 200
-    except Exception as error:
-        return jsonify({'error': str(error)}), 500
+@app.route('/images/<image_id>', methods=['PUT'])
+def create_image(image_id):
+    data = request.stream.read()
+
+    container.get(ImageCreator).create_image(id=image_id, stream=data)
+
+    return Response(
+        '', 201, {
+            'Content-Type': 'application/json', 'Location': f'/images/{image_id}'
+        }
+    )
 
 
 @app.route('/images/<public_id>', methods=['GET'])
