@@ -1,4 +1,4 @@
-from flask import Blueprint, Response
+from flask import Blueprint, Response, request
 
 from src.apps.backoffice.images.ImageModule import container
 from src.contexts.backoffice.images.application.ImageRemover import ImageRemover
@@ -12,6 +12,6 @@ def run(image_id):
 
     return Response(
         '', 200, {
-            'Content-Type': 'application/json', 'Location': f'/images/{image_id}'
+            'Content-Type': 'application/json', 'Location': f'{request.url_rule.rule}'
         }
     )

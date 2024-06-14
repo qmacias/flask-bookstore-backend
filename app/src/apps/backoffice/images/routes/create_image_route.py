@@ -14,6 +14,6 @@ def run(image_id):
 
     return Response(
         '', 200, {
-            'Content-Type': 'application/json', 'Location': f'/images/{image_id}'
+            'Content-Type': 'application/json', 'Location': f'{request.url_rule.rule}'
         }
     )
