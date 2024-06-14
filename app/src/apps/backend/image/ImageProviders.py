@@ -1,8 +1,8 @@
 from injector import Module, singleton, provider, Injector
 
-from src.contexts.images.application.ImageUploader import ImageUploader
-from src.contexts.images.domain.ImageRepository import ImageRepository
-from src.contexts.images.infrastructure.CloudinaryImageRepository import CloudinaryImageRepository
+from src.contexts.image.application.ImageUploader import ImageUploader
+from src.contexts.image.domain.ImageRepository import ImageRepository
+from src.contexts.image.infrastructure.CloudinaryImageRepository import CloudinaryImageRepository
 
 
 class ImageProviders(Module):

@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-from src.contexts.images.domain import Image
+from src.contexts.image.domain import Image
 
 
 class ImageRepository(ABC):
