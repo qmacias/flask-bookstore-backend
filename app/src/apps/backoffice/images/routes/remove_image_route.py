@@ -8,7 +8,7 @@ remove_image = Blueprint('remove_image', __name__)
 
 @remove_image.route('/images/<image_id>', methods=['DELETE'])
 def run(image_id):
-    container.get(ImageRemover).remove(id=image_id)
+    container.get(ImageRemover).remove(image_id)
 
     return Response(
         '', 200, {

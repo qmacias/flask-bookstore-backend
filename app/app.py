@@ -6,13 +6,13 @@ import cloudinary.uploader
 from cloudinary import api
 from flask import Flask, request, jsonify, make_response
 
+from src.apps.backoffice.images.routes.create_image_route import create_image
 from src.apps.backoffice.images.routes.remove_image_route import remove_image
-from src.apps.backoffice.images.routes.upload_image_route import upload_image
 
 app = Flask(__name__)
 
+app.register_blueprint(create_image)
 app.register_blueprint(remove_image)
-app.register_blueprint(upload_image)
 
 dotenv.load_dotenv('./.flaskenv')
 

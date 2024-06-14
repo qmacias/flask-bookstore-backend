@@ -1,16 +1,16 @@
 from flask import Blueprint, request, Response
 
 from src.apps.backoffice.images.ImageProviders import container
-from src.contexts.backoffice.images.application.ImageUploader import ImageUploader
+from src.contexts.backoffice.images.application.ImageCreator import ImageCreator
 
-upload_image = Blueprint('upload_image', __name__)
+create_image = Blueprint('create_image', __name__)
 
 
-@upload_image.route('/images/<image_id>', methods=['PUT'])
+@create_image.route('/images/<image_id>', methods=['PUT'])
 def run(image_id):
     data = request.stream.read()
 
-    container.get(ImageUploader).upload(id=image_id, stream=data)
+    container.get(ImageCreator).create(image_id, data)
 
     return Response(
         '', 200, {
