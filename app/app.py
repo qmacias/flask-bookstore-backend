@@ -4,12 +4,13 @@ import cloudinary
 import cloudinary.uploader
 
 from cloudinary import api
-from flask import Flask, request, jsonify, make_response, Response
+from flask import Flask, request, jsonify, make_response
 
-from src.apps.backoffice.backend.images.ImageProviders import container
-from src.contexts.backoffice.images.application.ImageUploader import ImageUploader
+from src.apps.backoffice.backend.images.routes.upload_image_route import upload_image
 
 app = Flask(__name__)
+
+app.register_blueprint(upload_image)
 
 dotenv.load_dotenv('./.flaskenv')
 
@@ -43,19 +44,6 @@ def after_request_func(response):
 @app.route('/')
 def index():
     return {'hello': 'world'}
-
-
-@app.route('/images/<image_id>', methods=['PUT'])
-def upload_image(image_id):
-    data = request.stream.read()
-
-    container.get(ImageUploader).upload(id=image_id, stream=data)
-
-    return Response(
-        '', 200, {
-            'Content-Type': 'application/json', 'Location': f'/images/{image_id}'
-        }
-    )
 
 
 @app.route('/images/<public_id>', methods=['GET'])
