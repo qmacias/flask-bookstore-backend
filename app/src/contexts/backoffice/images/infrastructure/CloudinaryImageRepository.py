@@ -8,12 +8,13 @@ from src.contexts.backoffice.images.domain.ImageRepository import ImageRepositor
 class CloudinaryImageRepository(ImageRepository):
 
     def save(self, image: Image) -> None:
-        cloudinary.uploader.upload(
-            image.stream,
-            overwrite=True,
-            public_id=image.id,
-            resource_type="image",
-        )
+        options = {
+            'overwrite': True,
+            'public_id': image.id,
+            'resource_type': 'image',
+        }
+
+        cloudinary.uploader.upload(file=image.stream, **options)
 
     def delete(self, id: ImageId) -> None:
         cloudinary.uploader.destroy(id.value)
