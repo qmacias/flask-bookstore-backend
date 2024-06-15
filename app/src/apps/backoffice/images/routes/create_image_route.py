@@ -5,8 +5,8 @@ from flask import Blueprint, request, Response
 from src.apps.backoffice.images.ImageModule import container
 
 from src.contexts.backoffice.images.application.ImageCreator import ImageCreator
-from src.contexts.backoffice.images.domain.values.InvalidImageId import InvalidImageId
-from src.contexts.backoffice.images.domain.values.InvalidImageSize import InvalidImageSize
+from src.contexts.backoffice.images.domain.rules.InvalidImageId import InvalidImageId
+from src.contexts.backoffice.images.domain.rules.InvalidImageSize import InvalidImageSize
 
 create_image = Blueprint('create_image', __name__)
 

@@ -1,8 +1,8 @@
 import sys
 import logging
 
-from src.contexts.backoffice.images.domain.values.ImageSize import ImageSize
-from src.contexts.backoffice.images.domain.values.InvalidImageSize import InvalidImageSize
+from src.contexts.backoffice.images.domain.rules.ImageSize import ImageSize
+from src.contexts.backoffice.images.domain.rules.InvalidImageSize import InvalidImageSize
 
 
 class ImageStream(object):
