@@ -1,7 +1,7 @@
 import uuid
 import logging
 
-from src.contexts.backoffice.images.domain.InvalidImageId import InvalidImageId
+from src.contexts.backoffice.images.domain.values.InvalidImageId import InvalidImageId
 
 
 class ImageId(object):

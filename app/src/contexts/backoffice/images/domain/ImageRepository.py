@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 
 from src.contexts.backoffice.images.domain import Image
-from src.contexts.backoffice.images.domain.ImageId import ImageId
+from src.contexts.backoffice.images.domain.values.ImageId import ImageId
 
 
 class ImageRepository(ABC):

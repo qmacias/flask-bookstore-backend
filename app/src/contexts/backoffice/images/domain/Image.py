@@ -1,5 +1,5 @@
-from src.contexts.backoffice.images.domain.ImageId import ImageId
-from src.contexts.backoffice.images.domain.ImageStream import ImageStream
+from src.contexts.backoffice.images.domain.values.ImageId import ImageId
+from src.contexts.backoffice.images.domain.values.ImageStream import ImageStream
 
 
 class Image:

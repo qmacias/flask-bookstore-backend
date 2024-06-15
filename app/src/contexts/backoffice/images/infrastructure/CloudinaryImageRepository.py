@@ -1,7 +1,7 @@
 from cloudinary import config, uploader
 
 from src.contexts.backoffice.images.domain.Image import Image
-from src.contexts.backoffice.images.domain.ImageId import ImageId
+from src.contexts.backoffice.images.domain.values.ImageId import ImageId
 from src.contexts.backoffice.images.domain.ImageRepository import ImageRepository
 from src.contexts.backoffice.images.infrastructure.CloudinaryImageEnviron import CloudinaryImageEnviron
 
