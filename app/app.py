@@ -1,5 +1,3 @@
-import dotenv
-
 from flask import Flask, request, make_response
 
 from src.apps.backoffice.health_check.routes.health_check_route import health_check
@@ -11,8 +9,6 @@ app = Flask(__name__)
 app.register_blueprint(health_check)
 app.register_blueprint(create_image)
 app.register_blueprint(remove_image)
-
-dotenv.load_dotenv('./.flaskenv')
 
 
 @app.after_request
@@ -53,4 +49,4 @@ def after_request_func(response):
 
 
 if __name__ == '__main__':
-    app.run(host='127.0.0.1', port=5000)
+    app.run(host='127.0.0.1', port=5000, load_dotenv=True)

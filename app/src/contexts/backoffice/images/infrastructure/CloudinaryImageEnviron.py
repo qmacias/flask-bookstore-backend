@@ -1,9 +1,5 @@
-from dotenv import load_dotenv
-
 from src.contexts.backoffice.shared.infrastructure.environ.EnvironLector import EnvironLector
 from src.contexts.backoffice.shared.infrastructure.environ.EnvironVariable import EnvironVariable
-
-load_dotenv(verbose=True)
 
 
 class CloudinaryImageEnviron:
