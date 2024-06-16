@@ -20,13 +20,5 @@ class ImageId(ValueObject[str]):
             raise InvalidImageId(value) from e
         return value
 
-    def __hash__(self) -> int:
-        return hash(self.value)
-
-    def __eq__(self, other) -> bool:
-        if isinstance(other, ImageId):
-            return self.value == other.value
-        return False
-
     def __repr__(self) -> str:
         return '<ImageId: value={0}>'.format(self.value)
