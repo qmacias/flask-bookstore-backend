@@ -4,13 +4,12 @@ import logging
 from typing import final
 from pydantic import field_validator
 
-from src.contexts.backoffice.shared.domain.fields.Immutable import Immutable
+from src.contexts.backoffice.shared.domain.fields.ValueObject import ValueObject
 from src.contexts.backoffice.images.domain.fields.InvalidImageId import InvalidImageId
 
 
 @final
-class ImageId(Immutable):
-    value: str
+class ImageId(ValueObject[str]):
 
     @field_validator('value')
     def validate(cls, value: str) -> str:
