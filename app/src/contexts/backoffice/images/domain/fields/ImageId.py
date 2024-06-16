@@ -3,8 +3,8 @@ import logging
 
 from pydantic import field_validator
 
-from src.contexts.backoffice.shared.domain.rules.Immutable import Immutable
-from src.contexts.backoffice.images.domain.rules.InvalidImageId import InvalidImageId
+from src.contexts.backoffice.shared.domain.fields.Immutable import Immutable
+from src.contexts.backoffice.images.domain.fields.InvalidImageId import InvalidImageId
 
 
 class ImageId(Immutable):
