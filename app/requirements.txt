@@ -1,5 +1,6 @@
 flask
 httpie
+pydantic
 injector
 cloudinary
 python-dotenv

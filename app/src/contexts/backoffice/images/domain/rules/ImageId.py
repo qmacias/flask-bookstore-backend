@@ -1,21 +1,23 @@
 import uuid
 import logging
 
+from pydantic import field_validator
+
+from src.contexts.backoffice.shared.domain.rules.Immutable import Immutable
 from src.contexts.backoffice.images.domain.rules.InvalidImageId import InvalidImageId
 
 
-class ImageId(object):
+class ImageId(Immutable):
+    value: str
 
-    def __init__(self, value: str) -> None:
-        self.value = value
-        self._validate_id()
-
-    def _validate_id(self) -> None:
+    @field_validator('value')
+    def validate(cls, value: str) -> str:
         try:
-            uuid.UUID(self.value, version=4)
+            uuid.UUID(value, version=4)
         except ValueError as e:
             logging.error('ValueError: {0}'.format(str(e)))
-            raise InvalidImageId(self.value) from e
+            raise InvalidImageId(value) from e
+        return value
 
     def __hash__(self) -> int:
         return hash(self.value)

@@ -6,7 +6,7 @@ class Image:
 
     @staticmethod
     def create(id: str, stream: bytes) -> 'Image':
-        image = Image(ImageId(id), ImageStream(stream))
+        image = Image(ImageId(value=id), ImageStream(stream))
 
         return image
 
