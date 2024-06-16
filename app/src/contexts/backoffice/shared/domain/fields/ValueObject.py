@@ -6,7 +6,7 @@ from datetime import datetime
 from src.contexts.backoffice.shared.domain.fields.mixins.HashableMixin import HashableMixin
 from src.contexts.backoffice.shared.domain.fields.mixins.ImmutableMixin import ImmutableMixin
 
-Primitives = TypeVar('Primitives', bound=str | int | float | bool | Decimal | datetime)
+Primitives = TypeVar('Primitives', bound=str | int | float | bool | bytes | Decimal | datetime)
 
 
 class ValueObject(ImmutableMixin, HashableMixin[Primitives], ABC):
