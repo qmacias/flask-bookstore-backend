@@ -1,15 +1,20 @@
+from typing import final
+from pydantic import field_validator
+
+from src.contexts.backoffice.shared.domain.fields.Immutable import Immutable
+
 MAX_SIZE = 10 * 1024 * 1024  # 10 MB (10.485.760)
 
 
-class ImageSize(object):
+@final
+class ImageSize(Immutable):
+    value: int
 
-    def __init__(self, value: int) -> None:
-        self.value = value
-        self._validate_size()
-
-    def _validate_size(self) -> None:
-        if self.value > MAX_SIZE:
-            raise ValueError(f'{self.value} > {MAX_SIZE}')
+    @field_validator('value')
+    def validate(cls, value: int) -> int:
+        if value > MAX_SIZE:
+            raise ValueError(f'{value} > {MAX_SIZE}')
+        return value
 
     def __hash__(self) -> int:
         return hash(self.value)
