@@ -1,36 +1,13 @@
 from abc import ABC
+from typing import TypeVar
 from decimal import Decimal
 from datetime import datetime
-from pydantic import BaseModel
-from typing import TypeVar, Generic
 
-
-class ImmutableMixin(BaseModel, ABC):
-
-    class Config:
-        frozen = True
-
-
-T = TypeVar('T')
-
-
-class HashableMixin(Generic[T], ABC):
-    value: T
-
-    def __init__(self, value: T):
-        self.value = value
-
-    def __eq__(self, other):
-        if isinstance(other, self.__class__):
-            return self.value == other.value
-        return False
-
-    def __hash__(self):
-        return hash((self.__class__, self.value))
-
+from src.contexts.backoffice.shared.domain.fields.mixins.HashableMixin import HashableMixin
+from src.contexts.backoffice.shared.domain.fields.mixins.ImmutableMixin import ImmutableMixin
 
 Primitives = TypeVar('Primitives', bound=str | int | float | bool | Decimal | datetime)
 
 
 class ValueObject(ImmutableMixin, HashableMixin[Primitives], ABC):
-    value: Primitives  # --> For improving MRO (Method Resolution Order)
+    value: Primitives  # --> Only for improving MRO (Method Resolution Order)
