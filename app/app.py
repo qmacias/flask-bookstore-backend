@@ -1,13 +1,13 @@
 from flask import Flask, request, make_response
 
-from src.apps.backoffice.health_check.routes.health_check_route import health_check
-from src.apps.backoffice.images.routes.create_image_route import create_image
-from src.apps.backoffice.images.routes.remove_image_route import remove_image
+from src.apps.backoffice.routes.health_check_route import health_check
+from src.apps.backoffice.routes.images.add_image_route import add_image
+from src.apps.backoffice.routes.images.remove_image_route import remove_image
 
 app = Flask(__name__)
 
 app.register_blueprint(health_check)
-app.register_blueprint(create_image)
+app.register_blueprint(add_image)
 app.register_blueprint(remove_image)
 
 

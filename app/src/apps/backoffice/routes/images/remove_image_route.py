@@ -2,7 +2,7 @@ import json
 
 from flask import Blueprint, Response, request
 
-from src.apps.backoffice.images.ImageModule import container
+from src.apps.backoffice.deps.BackofficeModule import container
 
 from src.contexts.backoffice.images.application.ImageRemover import ImageRemover
 from src.contexts.backoffice.images.domain.fields.InvalidImageId import InvalidImageId
