@@ -1,12 +1,20 @@
+from abc import ABC
 from decimal import Decimal
 from datetime import datetime
 from pydantic import BaseModel
 from typing import TypeVar, Generic
 
+
+class ImmutableMixin(BaseModel, ABC):
+
+    class Config:
+        frozen = True
+
+
 T = TypeVar('T')
 
 
-class HashableMixin(Generic[T]):
+class HashableMixin(Generic[T], ABC):
     value: T
 
     def __init__(self, value: T):
@@ -21,14 +29,8 @@ class HashableMixin(Generic[T]):
         return hash((self.__class__, self.value))
 
 
-class ImmutableMixin(BaseModel):
-
-    class Config:
-        frozen = True
-
-
 Primitives = TypeVar('Primitives', bound=str | int | float | bool | Decimal | datetime)
 
 
-class ValueObject(ImmutableMixin, HashableMixin[Primitives]):
+class ValueObject(ImmutableMixin, HashableMixin[Primitives], ABC):
     value: Primitives  # --> For improving MRO (Method Resolution Order)
