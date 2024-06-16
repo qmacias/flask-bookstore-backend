@@ -8,4 +8,6 @@ class ImageRemover:
         self.repository = repository
 
     def remove(self, id: str) -> None:
-        self.repository.delete(ImageId(value=id))
+        image_id = ImageId(value=id)
+
+        self.repository.delete(image_id)

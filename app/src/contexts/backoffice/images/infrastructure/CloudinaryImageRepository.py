@@ -2,6 +2,7 @@ from cloudinary import config, uploader
 
 from src.contexts.backoffice.images.domain.Image import Image
 from src.contexts.backoffice.images.domain.fields.ImageId import ImageId
+from src.contexts.backoffice.images.domain.ImageNotExist import ImageNotExist
 from src.contexts.backoffice.images.domain.ImageRepository import ImageRepository
 from src.contexts.backoffice.images.infrastructure.CloudinaryImageEnviron import CloudinaryImageEnviron
 
@@ -26,4 +27,7 @@ class CloudinaryImageRepository(ImageRepository):
         uploader.upload(file=image.stream, **options)
 
     def delete(self, id: ImageId) -> None:
-        uploader.destroy(id.value)
+        response = uploader.destroy(id.value, invalidate=True)
+
+        if response.get('result') == 'not found':
+            raise ImageNotExist(id.value)

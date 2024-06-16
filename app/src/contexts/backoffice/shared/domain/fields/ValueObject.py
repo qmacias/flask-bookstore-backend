@@ -10,4 +10,4 @@ Primitives = TypeVar('Primitives', bound=str | int | float | bool | bytes | Deci
 
 
 class ValueObject(ImmutableMixin, HashableMixin[Primitives], ABC):
-    value: Primitives  # --> Only for improving MRO (Method Resolution Order)
+    value: Primitives  # --> To improve MRO (Method Resolution Order) for IDE
