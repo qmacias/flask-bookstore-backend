@@ -49,4 +49,4 @@ def after_request_func(response):
 
 
 if __name__ == '__main__':
-    app.run(host='127.0.0.1', port=5000, load_dotenv=True)
+    app.run(load_dotenv=True)
