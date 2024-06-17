@@ -4,8 +4,8 @@ import logging
 from typing import final
 from pydantic import field_validator
 
-from src.contexts.backoffice.shared.domain.fields.ValueObject import ValueObject
-from src.contexts.backoffice.images.domain.fields.InvalidImageId import InvalidImageId
+from src.contexts.backoffice.shared.domain.ValueObject import ValueObject
+from src.contexts.backoffice.images.domain.InvalidImageId import InvalidImageId
 
 
 @final

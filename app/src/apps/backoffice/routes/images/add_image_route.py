@@ -5,8 +5,8 @@ from flask import Blueprint, request, Response
 from src.apps.backoffice.deps.BackofficeModule import container
 from src.contexts.backoffice.images.application.ImageAdder import ImageAdder
 
-from src.contexts.backoffice.images.domain.fields.InvalidImageId import InvalidImageId
-from src.contexts.backoffice.images.domain.fields.InvalidImageSize import InvalidImageSize
+from src.contexts.backoffice.images.domain.InvalidImageId import InvalidImageId
+from src.contexts.backoffice.images.domain.InvalidImageSize import InvalidImageSize
 
 add_image = Blueprint('add_image', __name__)
 

@@ -6,7 +6,7 @@ from src.apps.backoffice.deps.BackofficeModule import container
 from src.contexts.backoffice.images.application.ImageRemover import ImageRemover
 
 from src.contexts.backoffice.images.domain.ImageNotExist import ImageNotExist
-from src.contexts.backoffice.images.domain.fields.InvalidImageId import InvalidImageId
+from src.contexts.backoffice.images.domain.InvalidImageId import InvalidImageId
 
 remove_image = Blueprint('remove_image', __name__)
 

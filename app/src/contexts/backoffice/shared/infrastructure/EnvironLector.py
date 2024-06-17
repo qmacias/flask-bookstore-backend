@@ -1,7 +1,7 @@
 from os import getenv
 from typing import Any
 
-from src.contexts.backoffice.shared.infrastructure.environ.EnvironVariable import EnvironVariable
+from src.contexts.backoffice.shared.infrastructure.EnvironVariable import EnvironVariable
 
 
 class EnvironLector:

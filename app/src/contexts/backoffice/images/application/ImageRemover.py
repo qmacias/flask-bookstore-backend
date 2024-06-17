@@ -1,4 +1,4 @@
-from src.contexts.backoffice.images.domain.fields.ImageId import ImageId
+from src.contexts.backoffice.images.domain.ImageId import ImageId
 from src.contexts.backoffice.images.domain.ImageRepository import ImageRepository
 
 

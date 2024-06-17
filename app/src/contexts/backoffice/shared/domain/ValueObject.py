@@ -3,8 +3,8 @@ from typing import TypeVar
 from decimal import Decimal
 from datetime import datetime
 
-from src.contexts.backoffice.shared.domain.fields.mixins.HashableMixin import HashableMixin
-from src.contexts.backoffice.shared.domain.fields.mixins.ImmutableMixin import ImmutableMixin
+from src.contexts.backoffice.shared.domain.HashableMixin import HashableMixin
+from src.contexts.backoffice.shared.domain.ImmutableMixin import ImmutableMixin
 
 Primitives = TypeVar('Primitives', bound=str | int | float | bool | bytes | Decimal | datetime)
 
